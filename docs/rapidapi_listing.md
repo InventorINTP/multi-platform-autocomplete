@@ -1,19 +1,19 @@
-<!-- RapidAPI listing (spec 4, section 11). The long description below is copied verbatim. -->
+<!-- RapidAPI listing (spec 4, section 11). The long description is adapted from the spec; the Google SERP add-on copy was removed on 2026-12-20 because that optional step returns no rows from a plain-HTTP client. -->
 
 ## Listing metadata
 
 - **API name (35자)**: `All-in-One Keyword Autocomplete API`
 - **API slug/host 예**: `keyword-autocomplete-api` (RapidAPI가 `keyword-autocomplete-api.p.rapidapi.com`)
-- **Short description (79자)**: `Google, YouTube, Pinterest & Amazon autocomplete keywords with questions & PAA.`
+- **Short description (73자)**: `Google, YouTube, Pinterest & Amazon autocomplete keywords with questions.`
 - **Category**: `SEO` (없으면 `Keywords`/`Marketing`)
-- **Tags**: `keyword autocomplete, keyword suggestions, keyword research, google autocomplete, youtube keywords, pinterest keywords, amazon autocomplete, people also ask, long tail keywords, seo, content marketing`
+- **Tags**: `keyword autocomplete, keyword suggestions, keyword research, google autocomplete, youtube keywords, pinterest keywords, amazon autocomplete, long tail keywords, seo, content marketing`
 
 
 ## Long description
 
 # All-in-One Keyword Autocomplete API
 
-Bulk **keyword suggestions** from the search boxes of **Google, YouTube, Pinterest and Amazon** — with A–Z prefix/suffix expansion, question keywords (how, what, why, best, vs), People Also Ask and related searches. **No login, no API keys, no Google Ads token.**
+Bulk **keyword suggestions** from the search boxes of **Google, YouTube, Pinterest and Amazon** — with A–Z prefix/suffix expansion and question keywords (how, what, why, best, vs). **No login, no API keys, no Google Ads token.**
 
 **MCP-Ready** · pure HTTP async (no browser, one seed across 4 platforms in about 1–3 seconds). A fast, developer-friendly alternative to KeywordTool.io for long-tail keyword discovery.
 
@@ -78,7 +78,7 @@ POST /v1/autocomplete
 | Pro | $19 / month | 25,000 | 3 req/s |
 | Ultra | $79 / month | 150,000 | 10 req/s |
 
-Quota is counted in **keyword rows returned** — filtered-out or failed queries are not counted. Related searches (People Also Ask) are charged per row.
+Quota is counted in **keyword rows returned** — filtered-out or failed queries are not counted.
 
 ## Endpoint descriptions
 
@@ -86,7 +86,7 @@ Quota is counted in **keyword rows returned** — filtered-out or failed queries
 
 | Endpoint | Summary | Description |
 |---|---|---|
-| `POST /v1/autocomplete` | Bulk autocomplete keywords from 4 platforms | Body: `seeds` (1–50), `platforms` (google/youtube/pinterest/amazon), `country`, `language`, `expansion` (seed_only/questions/alphabet/standard/full), `include_related_searches` (bool), `max_results`, `only_questions`, `format` (json/csv). Returns rows + summary + usage. |
+| `POST /v1/autocomplete` | Bulk autocomplete keywords from 4 platforms | Body: `seeds` (1–50), `platforms` (google/youtube/pinterest/amazon), `country`, `language`, `expansion` (seed_only/questions/alphabet/standard/full), `max_results`, `only_questions`, `format` (json/csv). Returns rows + summary + usage. |
 | `GET /v1/platforms` | Supported platforms & marketplaces | Static list of platforms, country/language hints and Amazon marketplace codes. |
 | `GET /v1/usage` | Monthly usage | Returns plan, keywords used/limit/remaining, reset time. |
 | `GET /v1/health` | Health check | No auth. |

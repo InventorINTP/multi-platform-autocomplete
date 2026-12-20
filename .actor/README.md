@@ -1,6 +1,6 @@
 # All-in-One Keyword Autocomplete Scraper (Google · YouTube · Pinterest · Amazon)
 
-Get **keyword suggestions** from the search boxes of **Google, YouTube, Pinterest and Amazon** in one run — with **A–Z prefix/suffix expansion, question keywords (how, what, why, best, vs), People Also Ask and related searches**. No login, no API keys and **no Google Ads token** required.
+Get **keyword suggestions** from the search boxes of **Google, YouTube, Pinterest and Amazon** in one run — with **A–Z prefix/suffix expansion and question keywords (how, what, why, best, vs)**. No login, no API keys and **no Google Ads token** required.
 
 Built for SEO consultants, content creators, Amazon/Etsy sellers, agencies and developers who used to pay for a keyword tool just to dump autocomplete ideas. This is a **MCP-Ready**, fast, clean **keyword autocomplete scraper** and **keyword research API** in one.
 
@@ -10,7 +10,6 @@ Built for SEO consultants, content creators, Amazon/Etsy sellers, agencies and d
 - ✅ **Pinterest keyword suggestions** — visual search trends for your niche
 - ✅ **Amazon autocomplete** — 16 marketplaces (US, UK, DE, FR, IT, ES, JP, CA, AU, IN, …)
 - ✅ **A–Z prefix/suffix expansion** (+ optional 0–9, suffix/prefix/both) and **question keywords** (how, what, why, when, where, who, which, best, vs, is, are, can…)
-- ✅ **People Also Ask + Related searches** (optional, Google SERP) — $0.0005 per row
 - ✅ **Cross-platform merge** — one row per unique keyword with every platform that suggested it, best rank, Google relevance, hits
 - ✅ **Intent & question type** — `how_to`, `what_is`, `why`, `yes_no`, `commercial`, `transactional`, `local`, `informational`
 - ✅ **Relative score (0–100)** — ranks keywords within your run
@@ -24,7 +23,7 @@ One dataset item per unique keyword:
 | Field | Description |
 |---|---|
 | `keyword`, `normalized_keyword` | Suggested keyword |
-| `type` | `autocomplete` \| `people_also_ask` \| `related_search` |
+| `type` | `autocomplete` |
 | `platforms` | Platforms that suggested it (`google`, `youtube`, `pinterest`, `amazon`) |
 | `per_platform` | `{google:{best_rank, relevance, hits, best_query}, youtube:{...}, pinterest:{...}, amazon:{...}}` |
 | `seed`, `expansion` | Seed keyword and the expansion that produced it (`seed`, `question_prefix:how to`, `alphabet_suffix:a`, …) |
@@ -41,8 +40,7 @@ A `SUMMARY` record in the Key-Value Store lists counts, top keywords and top que
 2. Choose **platforms** — Google, YouTube, Pinterest, Amazon (all by default).
 3. Choose **expansion** — `standard` (seed + question keywords + A–Z, default), `full` (+ 0–9 + modifiers), `questions`, `alphabet` or `seed_only`.
 4. (Optional) Choose **questionPlatforms** — question keywords (how, what, why, best, vs) are added to Google and YouTube by default.
-5. (Optional) Enable **People Also Ask + Related searches** for Google SERP extraction.
-6. Run the Actor and open the **Dataset** tab — each row is one keyword.
+5. Run the Actor and open the **Dataset** tab — each row is one keyword.
 
 ### Example input
 
@@ -92,7 +90,6 @@ Set `csv: true` to get `RESULTS.csv` in the run's Key-Value Store.
 | Event | Price | When |
 |---|---|---|
 | Autocomplete keyword row | **$0.00035** / unique keyword | A keyword row is returned (from any platform, deduplicated) |
-| People Also Ask / related search row | **$0.0005** / row | Only when *People Also Ask + Related searches* is enabled and rows are returned |
 
 **No start fee.** 1,000 keywords ≈ **$0.35**. One seed across 4 platforms with A–Z + questions typically returns 150–400 keywords (≈ $0.05–$0.14). Filtered-out and failed queries are **not charged**.
 
@@ -108,8 +105,6 @@ Set `csv: true` to get `RESULTS.csv` in the run's Key-Value Store.
 
 **Can I get question keywords?** Yes — `standard` expansion adds question and comparison prefixes (`how to`, `how`, `what is`, `what`, `why`, `when`, `where`, `who`, `which`, `is`, `are`, `can`, `does`, `do`, `should`, `best`, `vs`) to Google and YouTube by default (change with `questionPlatforms`) in English and other languages.
 
-**What are People Also Ask and Related searches?** Optional Google SERP extraction of "People also ask" questions and "Related searches". It is best-effort — if Google blocks the request, the rest of the run still succeeds.
-
 **How is the score calculated?** Each suggestion gets a score from its platform weight, position (rank) and Google's relevance value; the highest-scoring keyword in the run is normalized to 100.
 
 **Can I export to CSV or Google Sheets?** Yes. Enable `csv: true` to get `RESULTS.csv`, or feed the JSON dataset into Google Sheets, n8n or Make.
@@ -120,4 +115,5 @@ Set `csv: true` to get `RESULTS.csv` in the run's Key-Value Store.
 
 - Only public search-suggestion data. No account data, no personal data.
 - Results depend on the platform's suggestions for the selected country and language at run time.
+- The optional Google SERP step (`includeRelatedSearches`) is currently unavailable: Google returns a JavaScript-required page to plain-HTTP clients, so it yields no rows and is **not charged**. The four autocomplete platforms are not affected.
 - Use this Actor in line with the source platforms' terms.

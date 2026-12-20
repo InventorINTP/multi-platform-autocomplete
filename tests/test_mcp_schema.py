@@ -52,7 +52,8 @@ def test_input_schema_defaults_match_model():
 def test_actor_json_lengths():
     a = json.loads((ROOT / ".actor" / "actor.json").read_text())
     assert len(a["title"]) == 51 and a["title"].endswith("(MCP-Ready)")
-    assert len(a["description"]) == 233 and a["description"].startswith("MCP-Ready")
+    assert len(a["description"]) == 213 and a["description"].startswith("MCP-Ready")
+    assert "People Also Ask" not in a["description"]
     readme = (ROOT / ".actor" / "README.md").read_text(encoding="utf-8")
     h1 = readme.splitlines()[0][2:]
     assert h1 == "All-in-One Keyword Autocomplete Scraper (Google · YouTube · Pinterest · Amazon)" and len(h1) == 79
@@ -68,12 +69,21 @@ def _spec_block(start_heading: str, end_marker: str) -> str:
     return "\n".join(lines[j + 1:k]) + "\n"
 
 
-def test_readme_matches_spec_10_2_exactly():
-    assert (ROOT / ".actor" / "README.md").read_text(encoding="utf-8") == _spec_block("### 10.2", "### 10.3")
+def test_store_readme_does_not_advertise_paa():
+    # The optional Google SERP step returns no rows from a plain-HTTP client (SERP_BLOCKED),
+    # so the Store README (adapted from spec 10.2) must not advertise it.
+    readme = (ROOT / ".actor" / "README.md").read_text(encoding="utf-8")
+    assert "People Also Ask" not in readme
+    assert "Related searches" not in readme
+    assert "related-search-row" not in readme
 
 
-def test_rapidapi_listing_contains_spec_11_exactly():
-    assert _spec_block("## 11.", "**엔드포인트별") in (ROOT / "docs" / "rapidapi_listing.md").read_text(encoding="utf-8")
+def test_rapidapi_listing_does_not_advertise_paa():
+    # The RapidAPI listing (adapted from spec 11) must not advertise the unavailable feature.
+    listing = (ROOT / "docs" / "rapidapi_listing.md").read_text(encoding="utf-8")
+    assert "People Also Ask" not in listing
+    assert "PAA" not in listing
+    assert "Related searches" not in listing
 
 
 def test_env_example_lists_every_setting():
