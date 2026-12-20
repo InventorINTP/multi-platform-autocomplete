@@ -1,0 +1,12 @@
+{
+  "keyword-row": {
+    "eventTitle": "Autocomplete keyword row",
+    "eventDescription": "Charged once per unique keyword row returned from Google, YouTube, Pinterest or Amazon autocomplete (deduplicated across platforms).",
+    "eventPriceUsd": 0.00035
+  },
+  "related-search-row": {
+    "eventTitle": "People Also Ask / related search row",
+    "eventDescription": "Charged once per People Also Ask or Related searches row returned when Include related searches (Google SERP) is enabled.",
+    "eventPriceUsd": 0.0005
+  }
+}

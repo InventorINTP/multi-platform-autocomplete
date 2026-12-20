@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "keywords": {
+      "title": "Keywords",
+      "transformation": {
+        "fields": [
+          "keyword",
+          "type",
+          "platforms",
+          "found_in_count",
+          "score",
+          "question_type",
+          "intent",
+          "seed",
+          "expansion"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "keyword": {
+            "label": "Keyword",
+            "format": "text"
+          },
+          "type": {
+            "label": "Type",
+            "format": "text"
+          },
+          "platforms": {
+            "label": "Platforms",
+            "format": "array"
+          },
+          "found_in_count": {
+            "label": "# platforms",
+            "format": "number"
+          },
+          "score": {
+            "label": "Score",
+            "format": "number"
+          },
+          "question_type": {
+            "label": "Question",
+            "format": "text"
+          },
+          "intent": {
+            "label": "Intent",
+            "format": "text"
+          },
+          "seed": {
+            "label": "Seed",
+            "format": "text"
+          },
+          "expansion": {
+            "label": "Expansion",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

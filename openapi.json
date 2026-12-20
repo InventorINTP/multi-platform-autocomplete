@@ -1,0 +1,361 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "All-in-One Keyword Autocomplete API",
+    "description": "Bulk keyword suggestions from the search boxes of Google, YouTube, Pinterest and Amazon, with\nA–Z prefix/suffix expansion, question keywords (how, what, why, best, vs), People Also Ask and related searches.\nNo login, no API keys, no Google Ads token. Results are suggestions, not search volume.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Health",
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/platforms": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Platforms",
+        "operationId": "platforms_v1_platforms_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/usage": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Usage",
+        "operationId": "usage_v1_usage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autocomplete": {
+      "post": {
+        "tags": [
+          "autocomplete"
+        ],
+        "summary": "Autocomplete",
+        "operationId": "autocomplete_v1_autocomplete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutocompleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "rows + summary (or CSV when format=csv)",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "example": {
+                  "success": true,
+                  "data": {
+                    "rows": [
+                      {
+                        "success": true,
+                        "keyword": "how to make ceramic mug",
+                        "normalized_keyword": "how to make ceramic mug",
+                        "type": "autocomplete",
+                        "platforms": [
+                          "google",
+                          "youtube",
+                          "pinterest"
+                        ],
+                        "found_in_count": 3,
+                        "per_platform": {
+                          "google": {
+                            "best_rank": 2,
+                            "relevance": 850,
+                            "hits": 2,
+                            "best_query": "how to ceramic mug"
+                          }
+                        },
+                        "seed": "ceramic mug",
+                        "expansion": "question_prefix:how to",
+                        "matched_queries": [
+                          "how to ceramic mug"
+                        ],
+                        "is_question": true,
+                        "question_type": "how_to",
+                        "intent": "informational",
+                        "score": 87,
+                        "word_count": 5,
+                        "char_count": 23,
+                        "country": "US",
+                        "language": "en"
+                      }
+                    ],
+                    "summary": {
+                      "counts": {}
+                    }
+                  },
+                  "request_id": "req_abc",
+                  "usage": {
+                    "plan": "PRO",
+                    "keywords_charged": 1
+                  }
+                }
+              },
+              "text/csv": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AutocompleteRequest": {
+        "properties": {
+          "seeds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Seeds",
+            "description": "1-50 seed keywords, each 1-80 characters"
+          },
+          "platforms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Platforms"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "default": "US"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "en"
+          },
+          "expansion": {
+            "type": "string",
+            "title": "Expansion",
+            "default": "standard"
+          },
+          "expand_position": {
+            "type": "string",
+            "title": "Expand Position",
+            "default": "suffix"
+          },
+          "expand_alphabet_digits": {
+            "type": "boolean",
+            "title": "Expand Alphabet Digits",
+            "default": false
+          },
+          "question_platforms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Question Platforms"
+          },
+          "include_questions": {
+            "type": "boolean",
+            "title": "Include Questions",
+            "default": true
+          },
+          "include_modifiers": {
+            "type": "boolean",
+            "title": "Include Modifiers",
+            "default": false
+          },
+          "custom_prefixes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Custom Prefixes"
+          },
+          "include_related_searches": {
+            "type": "boolean",
+            "title": "Include Related Searches",
+            "default": false
+          },
+          "max_suggestions_per_query": {
+            "type": "integer",
+            "title": "Max Suggestions Per Query",
+            "default": 10
+          },
+          "depth": {
+            "type": "integer",
+            "title": "Depth",
+            "default": 1
+          },
+          "depth_top_n": {
+            "type": "integer",
+            "title": "Depth Top N",
+            "default": 5
+          },
+          "max_queries_per_seed": {
+            "type": "integer",
+            "title": "Max Queries Per Seed",
+            "default": 80
+          },
+          "max_results": {
+            "type": "integer",
+            "title": "Max Results",
+            "default": 1000
+          },
+          "only_questions": {
+            "type": "boolean",
+            "title": "Only Questions",
+            "default": false
+          },
+          "exclude_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exclude Keywords"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "csv"
+            ],
+            "title": "Format",
+            "default": "json"
+          }
+        },
+        "type": "object",
+        "required": [
+          "seeds"
+        ],
+        "title": "AutocompleteRequest",
+        "examples": [
+          {
+            "country": "US",
+            "expansion": "standard",
+            "format": "json",
+            "include_related_searches": false,
+            "language": "en",
+            "max_results": 500,
+            "only_questions": false,
+            "platforms": [
+              "google",
+              "youtube",
+              "pinterest",
+              "amazon"
+            ],
+            "seeds": [
+              "ceramic mug"
+            ]
+          }
+        ]
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-DEPLOYED-HOST"
+    }
+  ]
+}

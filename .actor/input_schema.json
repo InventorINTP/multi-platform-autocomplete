@@ -1,0 +1,192 @@
+{
+  "title": "Keyword Autocomplete Scraper — Google, YouTube, Pinterest, Amazon",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "seeds": {
+      "title": "Seed keywords (Google · YouTube · Pinterest · Amazon autocomplete)",
+      "type": "array",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 50,
+      "prefill": [
+        "ceramic mug"
+      ],
+      "description": "One or more seed keywords. Suggestions are expanded with A-Z, question words and optional modifiers across the selected platforms.",
+      "placeholderValue": "ceramic mug"
+    },
+    "platforms": {
+      "title": "Platforms",
+      "type": "array",
+      "editor": "select",
+      "default": [
+        "google",
+        "youtube",
+        "pinterest",
+        "amazon"
+      ],
+      "items": {
+        "type": "string",
+        "enum": [
+          "google",
+          "youtube",
+          "pinterest",
+          "amazon"
+        ]
+      },
+      "description": "Search-box autocomplete sources to query. No login, no API keys, no Google Ads token."
+    },
+    "country": {
+      "title": "Country (ISO code, e.g. US, GB, KR)",
+      "type": "string",
+      "default": "US",
+      "editor": "textfield",
+      "description": "Google/YouTube gl and the Amazon marketplace (16 supported)."
+    },
+    "language": {
+      "title": "Language (ISO code, e.g. en, es, ko)",
+      "type": "string",
+      "default": "en",
+      "editor": "textfield",
+      "description": "Google/YouTube hl, question prefix table and Amazon lop."
+    },
+    "expansion": {
+      "title": "Expansion",
+      "type": "string",
+      "default": "standard",
+      "editor": "select",
+      "enum": [
+        "seed_only",
+        "questions",
+        "alphabet",
+        "standard",
+        "full"
+      ],
+      "description": "seed_only = seed only · questions = seed + question prefixes · alphabet = seed + A-Z · standard = seed + questions + A-Z · full = questions + A-Z + digits + modifiers."
+    },
+    "expandAlphabetDigits": {
+      "title": "Add 0-9 expansion",
+      "type": "boolean",
+      "default": false,
+      "description": "Also expand with 0-9 in standard/alphabet."
+    },
+    "expandPosition": {
+      "title": "Alphabet position",
+      "type": "string",
+      "default": "suffix",
+      "editor": "select",
+      "enum": [
+        "suffix",
+        "prefix",
+        "both"
+      ],
+      "description": "suffix = 'seed a', prefix = 'a seed', both."
+    },
+    "includeQuestions": {
+      "title": "Include question keywords (how, what, why, best, vs…)",
+      "type": "boolean",
+      "default": true,
+      "description": "Question and comparison prefixes for standard/questions/full."
+    },
+    "questionPlatforms": {
+      "title": "Platforms for question keywords",
+      "type": "array",
+      "editor": "select",
+      "default": [
+        "google",
+        "youtube"
+      ],
+      "items": {
+        "type": "string",
+        "enum": [
+          "google",
+          "youtube",
+          "pinterest",
+          "amazon"
+        ]
+      },
+      "description": "Which platforms get how/what/why/best/vs question prefixes. Default Google + YouTube so a single-seed run finishes in 1–3 seconds."
+    },
+    "includeModifiers": {
+      "title": "Include buyer modifiers (best, vs, for…)",
+      "type": "boolean",
+      "default": false,
+      "description": "best, cheap, vs, for, with, without, near me, alternative, buy, top, review, price."
+    },
+    "customPrefixes": {
+      "title": "Custom prefixes (max 20)",
+      "type": "array",
+      "editor": "stringList",
+      "maxItems": 20,
+      "description": "Your own prefixes, e.g. best, how to."
+    },
+    "includeRelatedSearches": {
+      "title": "People Also Ask + Related searches (Google SERP) +$0.0005/row",
+      "type": "boolean",
+      "default": false,
+      "description": "Best-effort parse of Google People Also Ask questions and Related searches for each seed. Non-fatal if blocked."
+    },
+    "maxSuggestionsPerQuery": {
+      "title": "Max suggestions per query",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "depth": {
+      "title": "Expansion depth (1-2)",
+      "type": "integer",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 2
+    },
+    "depthTopN": {
+      "title": "Top N suggestions to re-query at depth 2",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "maxQueriesPerSeed": {
+      "title": "Max queries per seed per platform",
+      "type": "integer",
+      "default": 80,
+      "minimum": 10,
+      "maximum": 200
+    },
+    "maxResults": {
+      "title": "Max keyword rows",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "onlyQuestions": {
+      "title": "Only question keywords",
+      "type": "boolean",
+      "default": false
+    },
+    "excludeKeywords": {
+      "title": "Exclude keywords containing",
+      "type": "array",
+      "editor": "stringList"
+    },
+    "csv": {
+      "title": "Save RESULTS.csv to Key-Value Store",
+      "type": "boolean",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration (optional)",
+      "type": "object",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      },
+      "description": "Not needed for autocomplete; may help the optional Google SERP step."
+    }
+  },
+  "required": [
+    "seeds"
+  ]
+}

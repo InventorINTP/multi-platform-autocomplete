@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "keyword-autocomplete-all-in-one",
+  "title": "All-in-One Keyword Autocomplete Scraper (MCP-Ready)",
+  "description": "MCP-Ready keyword suggestions from Google, YouTube, Pinterest & Amazon search boxes — pure HTTP async (1–3 seconds), A–Z prefix/suffix + question keywords (how, what, why, best, vs) and People Also Ask. No login, no Google Ads token.",
+  "version": "0.2",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "defaultMemoryMbytes": 1024,
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 2048,
+  "usesStandbyMode": false,
+  "dockerfile": "../Dockerfile",
+  "readme": "./README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
