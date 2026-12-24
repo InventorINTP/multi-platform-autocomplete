@@ -131,50 +131,58 @@
       "type": "integer",
       "default": 10,
       "minimum": 1,
-      "maximum": 20
+      "maximum": 20,
+      "description": "How many suggestions to keep from each autocomplete query (1-20, default 10)."
     },
     "depth": {
       "title": "Expansion depth (1-2)",
       "type": "integer",
       "default": 1,
       "minimum": 1,
-      "maximum": 2
+      "maximum": 2,
+      "description": "1 = one pass over the planned queries; 2 = also re-query the top suggestions from pass 1 (see depthTopN)."
     },
     "depthTopN": {
       "title": "Top N suggestions to re-query at depth 2",
       "type": "integer",
       "default": 5,
       "minimum": 1,
-      "maximum": 10
+      "maximum": 10,
+      "description": "Number of top suggestions from pass 1 re-queried when depth is 2 (1-10)."
     },
     "maxQueriesPerSeed": {
       "title": "Max queries per seed per platform",
       "type": "integer",
       "default": 80,
       "minimum": 10,
-      "maximum": 200
+      "maximum": 200,
+      "description": "Safety cap on the number of queries sent for one seed per platform (10-200, default 80)."
     },
     "maxResults": {
       "title": "Max keyword rows",
       "type": "integer",
       "default": 1000,
       "minimum": 1,
-      "maximum": 10000
+      "maximum": 10000,
+      "description": "Maximum number of keyword rows returned per run (1-10000, default 1000)."
     },
     "onlyQuestions": {
       "title": "Only question keywords",
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "When true, return only question keywords (how, what, why, ...)."
     },
     "excludeKeywords": {
       "title": "Exclude keywords containing",
       "type": "array",
-      "editor": "stringList"
+      "editor": "stringList",
+      "description": "Drop any keyword that contains one of these substrings (case-insensitive)."
     },
     "csv": {
       "title": "Save RESULTS.csv to Key-Value Store",
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "Also write all returned rows to RESULTS.csv in the Key-Value Store."
     },
     "proxyConfiguration": {
       "title": "Proxy configuration (optional)",

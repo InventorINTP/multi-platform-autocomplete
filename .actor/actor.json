@@ -17,5 +17,10 @@
   "input": "./input_schema.json",
   "storages": {
     "dataset": "./dataset_schema.json"
-  }
+  },
+  "categories": [
+    "SEO_TOOLS",
+    "MARKETING"
+  ],
+  "output": "./output_schema.json"
 }

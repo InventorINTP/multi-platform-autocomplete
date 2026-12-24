@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Keyword autocomplete results",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Result rows",
+      "description": "One row per unique deduplicated keyword with platforms, per-platform rank/relevance, question type, intent and a 0-100 relative score.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Counts, warnings and the charge summary for this run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
